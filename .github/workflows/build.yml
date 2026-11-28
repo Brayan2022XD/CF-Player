@@ -20,10 +20,10 @@ jobs:
         run: unzip -q aeroplayer.zip -d proj
       - name: Compilar
         working-directory: proj
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleRelease --no-daemon --stacktrace
       - name: Publicar APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp proj/app/build/outputs/apk/debug/app-debug.apk AeroPlayer.apk
+          cp proj/app/build/outputs/apk/release/app-release.apk AeroPlayer.apk
           gh release create "v${{ github.run_number }}" AeroPlayer.apk --title "Aero Player ${{ github.run_number }}" --notes "APK listo para instalar"
